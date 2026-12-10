@@ -10,6 +10,7 @@ minor release may change existing behaviour.
 ### Changed
 
 - **Pages:** the project site uses the current shared theme (0.27.0).
+- **Pages:** the footer links the matching CASOON service page.
 
 
 ## [0.15.2] - 2026-12-10

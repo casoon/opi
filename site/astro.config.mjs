@@ -9,6 +9,7 @@ export default defineConfig({
   integrations: [
     casoonPages({
       name: 'opi',
+      casoon: { path: '/tool-engineering/', label: 'Tool Engineering' },
       description:
         'Operations Interface — a project control center for your terminal: scripts, health, security, updates and clean for npm, pnpm, bun and Cargo projects.',
       tagline: 'Project control center for the terminal',
