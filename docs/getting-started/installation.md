@@ -68,7 +68,7 @@ shasum -a 256 ~/.cargo/bin/opi
 cargo install opi
 ```
 
-This builds `opi` locally. It needs Rust `1.85` or newer.
+This builds `opi` locally. It needs Rust `1.88` or newer.
 
 ## Shell completions
 

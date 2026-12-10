@@ -5,9 +5,7 @@ use std::os::unix::ffi::OsStrExt;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
-use nosecrets_core::{Detector, collect_files};
-use nosecrets_filter::{Config, Filter, load_ignore_file};
-use nosecrets_rules::load_builtin_rules;
+use nosecrets_core::{Config, Detector, Filter, collect_files, load_builtin_rules, load_ignore_file};
 use runemark::Verdict;
 
 pub fn scan(dir: &Path, staged: bool) -> (Verdict, String) {

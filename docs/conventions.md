@@ -19,7 +19,7 @@ cargo test --all-features
 cargo package --locked
 ```
 
-CI runs these plus `cargo doc` with warnings denied, on `1.85` and stable
+CI runs these plus `cargo doc` with warnings denied, on `1.88` and stable
 across Linux and macOS.
 
 Run `cargo package` last. Its verification build shares `target/debug` and

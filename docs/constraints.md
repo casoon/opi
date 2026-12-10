@@ -9,8 +9,8 @@ assumption rather than a settled requirement, it is marked as such.
 
 ## Toolchain and platforms
 
-Rust edition 2024, minimum supported Rust version `1.85` — matching runemark,
-which `opi` depends on. CI runs the test suite against `1.85` and stable on
+Rust edition 2024, minimum supported Rust version `1.88` — matching nosecrets-core,
+which `opi` depends on. CI runs the test suite against `1.88` and stable on
 Linux and macOS.
 
 **Unix only, deliberately.** Two things `opi` relies on have no Windows

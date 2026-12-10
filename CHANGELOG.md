@@ -10,7 +10,7 @@ minor release may change existing behaviour.
 ### Changed
 
 - **Pages:** the project site uses the current shared theme (0.23.2).
-
+- **Secret scan:** uses `nosecrets-core` 0.5 (filter and rules are part of it now) instead of the outdated 0.3 line; `runemark` 1.0 and current patch releases of the other dependencies. The minimum supported Rust version rises to `1.88`.
 
 ## [0.15.1] - 2026-11-26
 

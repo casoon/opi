@@ -2,7 +2,7 @@
 name = "opi"
 version = "0.15.1"
 edition = "2024"
-rust-version = "1.85"
+rust-version = "1.88"
 description = "Operations Interface — a project control center for your terminal"
 license = "MIT"
 readme = "README.md"
@@ -18,11 +18,9 @@ bin-dir = "{ name }-{ version }-{ target }/{ bin }{ binary-ext }"
 pkg-fmt = "tgz"
 
 [dependencies]
-nosecrets-core = "0.3.9"
-nosecrets-filter = "0.3.9"
-nosecrets-rules = "0.3.9"
+nosecrets-core = "0.5.2"
 glob = "0.3.4"
-runemark = { version = "0.10.0", features = ["select"] }
+runemark = { version = "1.0.0", features = ["select"] }
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "1.0.151"
 
