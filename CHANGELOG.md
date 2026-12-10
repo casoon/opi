@@ -7,6 +7,8 @@ minor release may change existing behaviour.
 
 ## [Unreleased]
 
+## [0.15.2] - 2026-12-10
+
 ### Changed
 
 - **Pages:** the project site uses the current shared theme (0.23.2).
@@ -566,7 +568,8 @@ minor release may change existing behaviour.
   establishing the repository skeleton. The binary prints its version and a
   development notice; no functionality is implemented.
 
-[Unreleased]: https://github.com/casoon/opi/compare/v0.15.1...HEAD
+[Unreleased]: https://github.com/casoon/opi/compare/v0.15.2...HEAD
+[0.15.2]: https://github.com/casoon/opi/compare/v0.15.1...v0.15.2
 [0.15.1]: https://github.com/casoon/opi/compare/v0.15.0...v0.15.1
 [0.15.0]: https://github.com/casoon/opi/compare/v0.14.0...v0.15.0
 [0.14.0]: https://github.com/casoon/opi/compare/v0.13.4...v0.14.0
