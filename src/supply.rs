@@ -394,9 +394,9 @@ fn parse_release_age(value: &str, minutes_per_unit: u64) -> ReleaseAge {
 }
 
 fn duration(minutes: u64) -> String {
-    let (count, unit) = if minutes % (24 * 60) == 0 {
+    let (count, unit) = if minutes.is_multiple_of(24 * 60) {
         (minutes / (24 * 60), "day")
-    } else if minutes % 60 == 0 {
+    } else if minutes.is_multiple_of(60) {
         (minutes / 60, "hour")
     } else {
         (minutes, "minute")

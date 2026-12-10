@@ -120,14 +120,15 @@ fn read(text: &str, runs_in: &Path) -> Project {
             in_package = line == "[package]";
             continue;
         }
-        if in_package && name.is_none() {
-            if let Some(value) = line.strip_prefix("name") {
-                name = value
-                    .trim_start()
-                    .strip_prefix('=')
-                    .map(|value| value.trim().trim_matches(['"', '\'']).to_owned())
-                    .filter(|value| !value.is_empty());
-            }
+        if in_package
+            && name.is_none()
+            && let Some(value) = line.strip_prefix("name")
+        {
+            name = value
+                .trim_start()
+                .strip_prefix('=')
+                .map(|value| value.trim().trim_matches(['"', '\'']).to_owned())
+                .filter(|value| !value.is_empty());
         }
     }
 

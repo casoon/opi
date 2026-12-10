@@ -92,10 +92,11 @@ pub fn candidates(
     // A project may name its own; anything escaping the project is refused
     // rather than corrected, since guessing what was meant risks the guess.
     for entry in manifest.opi_list("clean") {
-        if let Some(path) = inside(root, &entry) {
-            if path.is_dir() && !paths.iter().any(|(known, _)| *known == path) {
-                paths.push((path, false));
-            }
+        if let Some(path) = inside(root, &entry)
+            && path.is_dir()
+            && !paths.iter().any(|(known, _)| *known == path)
+        {
+            paths.push((path, false));
         }
     }
 

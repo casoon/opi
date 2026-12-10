@@ -307,6 +307,7 @@ pub(crate) fn run_workflow(
 /// opi does not run the workflow itself. A deploy that starts minutes of
 /// checks on its own is opi acting where it should report; the block names the
 /// command instead.
+#[allow(clippy::result_large_err)] // runemark 1.0 made ErrorBlock large; callers match on it
 pub(crate) fn required(root: &Path, script: &str, workflow: &str) -> Result<(), ErrorBlock> {
     let command = format!("opi --check {workflow}");
     if workflow::Workflow::parse(workflow).is_none() {

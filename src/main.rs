@@ -523,11 +523,11 @@ fn start(
 
     // Before the question: there is no point confirming a deploy that is not
     // allowed to run, and `--yes` answers the question, not the requirement.
-    if let Some(required) = &task.requires {
-        if let Err(block) = cmd::workflow::required(root, &task.name, required) {
-            write_block(&block, Console::stderr(ColorMode::Auto));
-            return ExitCode::FAILURE;
-        }
+    if let Some(required) = &task.requires
+        && let Err(block) = cmd::workflow::required(root, &task.name, required)
+    {
+        write_block(&block, Console::stderr(ColorMode::Auto));
+        return ExitCode::FAILURE;
     }
 
     if task.confirm && !confirmed && !confirm(task) {

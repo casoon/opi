@@ -201,10 +201,8 @@ fn yaml_list(yaml: &str, key: &str) -> Vec<String> {
                     items.extend(flow.split(',').map(clean).filter(|i| !i.is_empty()));
                 }
             }
-        } else if inside {
-            if let Some(item) = content.trim_start().strip_prefix('-') {
-                items.push(clean(item));
-            }
+        } else if inside && let Some(item) = content.trim_start().strip_prefix('-') {
+            items.push(clean(item));
         }
     }
     items
