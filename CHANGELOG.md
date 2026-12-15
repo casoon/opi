@@ -7,10 +7,21 @@ minor release may change existing behaviour.
 
 ## [Unreleased]
 
+## [0.15.3] - 2026-12-15
+
 ### Changed
 
 - **Pages:** the project site uses the current shared theme (0.27.0).
 - **Pages:** the footer links the matching CASOON service page.
+- **Install:** each release ships its own installer, `opi-installer.sh`, built together with
+  the binaries; `install.sh` hands over to it, so older links keep working. `OPI_INSTALL_DIR`
+  still works there; the installer itself uses `OPI_UNMANAGED_INSTALL`. It adds
+  `~/.local/bin` to `PATH` when that is missing. Details:
+  [Installation](https://casoon.github.io/opi/docs/getting-started/installation/).
+- **Install:** release archives are named `opi-<target>.tar.gz` without the version; the
+  combined checksum file is `sha256.sum`. `cargo binstall opi` follows the new names.
+- **Install:** the SBOM is `opi.cdx.xml` and carries the same build provenance attestation as
+  the archives and the installer, instead of an SBOM attestation per archive.
 
 
 ## [0.15.2] - 2026-12-10
@@ -574,7 +585,8 @@ minor release may change existing behaviour.
   establishing the repository skeleton. The binary prints its version and a
   development notice; no functionality is implemented.
 
-[Unreleased]: https://github.com/casoon/opi/compare/v0.15.2...HEAD
+[Unreleased]: https://github.com/casoon/opi/compare/v0.15.3...HEAD
+[0.15.3]: https://github.com/casoon/opi/compare/v0.15.2...v0.15.3
 [0.15.2]: https://github.com/casoon/opi/compare/v0.15.1...v0.15.2
 [0.15.1]: https://github.com/casoon/opi/compare/v0.15.0...v0.15.1
 [0.15.0]: https://github.com/casoon/opi/compare/v0.14.0...v0.15.0

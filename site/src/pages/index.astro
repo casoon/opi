@@ -86,8 +86,9 @@ opi --hooks         # checks before every push`;
     <Install
       commands={[
         {
-          label: 'install.sh',
-          command: 'curl -fsSL https://raw.githubusercontent.com/casoon/opi/main/install.sh | sh',
+          label: 'macOS / Linux',
+          command:
+            "curl --proto '=https' --tlsv1.2 -LsSf https://github.com/casoon/opi/releases/latest/download/opi-installer.sh | sh",
         },
         { label: 'binstall', command: 'cargo binstall opi' },
         { label: 'cargo', command: 'cargo install opi' },
@@ -378,7 +379,7 @@ opi --hooks         # checks before every push`;
   <Quickstart
     lead="Install, change into a project, type opi. Grouping and confirmations can be refined in package.json — see Configuration in the documentation."
     steps={[
-      'Install the release binary with the install script or <code>cargo binstall opi</code>, or build it with <code>cargo install opi</code>.',
+      'Install the release binary with the installer or <code>cargo binstall opi</code>, or build it with <code>cargo install opi</code>.',
       'Change into any directory of a project with a <code>package.json</code> or <code>Cargo.toml</code>.',
       'Run <code>opi</code> and pick a script — or name it: <code>opi dev</code>.',
     ]}
@@ -390,7 +391,7 @@ opi --hooks         # checks before every push`;
     items={[
       {
         q: 'How do I know a downloaded binary is the one GitHub built?',
-        a: 'Every release archive carries a signed build provenance attestation, and the release has a CycloneDX SBOM attested against each archive. gh attestation verify checks both; the installation page has the commands.',
+        a: 'Every release archive, the installer and the CycloneDX SBOM carry a signed build provenance attestation. gh attestation verify checks them; the installation page has the commands.',
       },
       {
         q: 'Can I check a downloaded binary for known vulnerabilities?',

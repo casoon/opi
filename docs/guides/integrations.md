@@ -172,13 +172,11 @@ jobs:
           node-version: 22
       - run: npm ci
       - name: Install opi
-        run: curl -fsSL https://raw.githubusercontent.com/casoon/opi/main/install.sh | sh
-        env:
-          OPI_VERSION: 0.15.2
+        run: curl --proto '=https' --tlsv1.2 -LsSf https://github.com/casoon/opi/releases/download/v0.15.3/opi-installer.sh | sh
       - run: ~/.local/bin/opi --health
 ```
 
-The install script checks the download against the release's published SHA-256. The
+The installer checks the download against the release's published SHA-256. The
 Linux binaries are static musl builds, so they run on any distribution image. `cargo
 install opi --locked` works as well but compiles for a while. For Rust projects, install
 the toolchain with the `rustfmt` and `clippy` components so that the format and lint

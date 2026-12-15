@@ -304,15 +304,19 @@ in [Hooks and CI](https://casoon.github.io/opi/docs/guides/integrations/).
 
 ## Install
 
+Install a prebuilt binary on macOS or Linux (arm64 and x86_64):
+
 ```bash
-curl -fsSL https://raw.githubusercontent.com/casoon/opi/main/install.sh | sh
+curl --proto '=https' --tlsv1.2 -LsSf https://github.com/casoon/opi/releases/latest/download/opi-installer.sh | sh
 ```
 
-That downloads the release binary for your platform, checks it against the
-published SHA-256 and puts it in `~/.local/bin` — `OPI_INSTALL_DIR` picks
-another directory, `OPI_VERSION` another version. Binaries exist for macOS on
-Apple silicon and Intel, and for Linux on x86-64 and arm64; the Linux ones are
-static musl builds, so the distribution does not matter.
+The installer checks the SHA-256 checksum and puts `opi` into `~/.local/bin`
+(or `$XDG_BIN_HOME`), adding that directory to `PATH` if it is missing. Set
+`OPI_UNMANAGED_INSTALL=<dir>` to install into another directory without
+touching `PATH`. To pin a release, replace `latest/download` with
+`download/vX.Y.Z`. The Linux binaries are static musl builds, so the
+distribution does not matter. There is no Windows build: `opi` is Unix-only
+(see [Installation](https://casoon.github.io/opi/docs/getting-started/installation/)).
 
 Official binaries come only from the
 [GitHub releases of `casoon/opi`](https://github.com/casoon/opi/releases) —
@@ -320,18 +324,17 @@ built there by the release workflow, never on a developer machine. To verify a
 download by hand, check the hash and the signed build provenance:
 
 ```bash
-shasum -a 256 -c opi-<version>-<target>.tar.gz.sha256
-gh attestation verify opi-<version>-<target>.tar.gz --repo casoon/opi
+shasum -a 256 -c opi-<target>.tar.gz.sha256
+gh attestation verify opi-<target>.tar.gz --repo casoon/opi
 ```
 
-Each release also carries a CycloneDX SBOM, `opi-v<version>.cdx.json`, attested
-against every archive. The binaries are built with `cargo auditable`, so the
-dependency list sits inside them and a downloaded binary can be checked for
-known vulnerabilities:
+Each release also carries a CycloneDX SBOM, `opi.cdx.xml`, with the same signed
+build provenance as the archives. The binaries are built with `cargo auditable`,
+so the dependency list sits inside them and a downloaded binary can be checked
+for known vulnerabilities:
 
 ```bash
-gh attestation verify opi-<version>-<target>.tar.gz --repo casoon/opi \
-  --predicate-type https://cyclonedx.org/bom
+gh attestation verify opi.cdx.xml --repo casoon/opi
 cargo audit bin opi
 ```
 
@@ -348,7 +351,7 @@ from the release, verify it as above, and compare the binary inside it with the
 installed one:
 
 ```bash
-tar -xzOf opi-<version>-<target>.tar.gz opi-<version>-<target>/opi | shasum -a 256
+tar -xzOf opi-<target>.tar.gz opi-<target>/opi | shasum -a 256
 shasum -a 256 ~/.cargo/bin/opi
 ```
 
