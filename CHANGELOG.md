@@ -7,6 +7,11 @@ minor release may change existing behaviour.
 
 ## [Unreleased]
 
+### Changed
+
+- **Pages:** the project site uses the current shared theme (0.30.2).
+
+
 ## [0.15.3] - 2026-12-15
 
 ### Changed
